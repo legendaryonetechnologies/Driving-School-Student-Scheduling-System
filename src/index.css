@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Exact Brand & Operational Colors */
+  --color-brand-teal: #087F8C;
+  --color-brand-teal-hover: #066570;
+  --color-brand-navy: #203A55;
+  --color-brand-amber: #D89B38;
+
+  /* Scheduling & Status Colors */
+  --color-status-practical: #087F8C;
+  --color-status-theory: #5266BC;
+  --color-status-mock: #9064B7;
+  --color-status-completed: #23834F;
+  --color-status-scheduled: #2D72B7;
+  --color-status-rescheduled: #B17B25;
+  --color-status-absent: #C84A4A;
+  --color-status-maintenance: #B86C39;
+  --color-status-unavailable: #7A8290;
+  --color-status-cancelled: #9CA3AF;
+
+  /* Semantic Surface Tokens mapped to CSS vars */
+  --color-background: var(--bg-app);
+  --color-card: var(--bg-card);
+  --color-surface: var(--bg-surface);
+  --color-sidebar: var(--bg-sidebar);
+  --color-sidebar-active: var(--bg-sidebar-active);
+  --color-sidebar-text: var(--text-sidebar);
+  --color-foreground: var(--text-primary);
+  --color-foreground-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-primary-hover);
+  --color-accent-amber: var(--accent-amber);
+}
+
+:root {
+  --bg-app: #F4F7FA;
+  --bg-card: #FFFFFF;
+  --bg-surface: #EAF1F5;
+  --bg-sidebar: #172B3C;
+  --bg-sidebar-active: #25465A;
+  --text-sidebar: #D8E6EF;
+  --text-primary: #203344;
+  --text-secondary: #526A7B;
+  --text-muted: #6D8191;
+  --border-color: #DAE4EA;
+  --accent-primary: #087F8C;
+  --accent-primary-hover: #066570;
+  --accent-amber: #D89B38;
+  --shadow-card: 0 1px 2px 0 rgb(16 27 37 / 0.04), 0 1px 3px 0 rgb(16 27 37 / 0.06);
+  --shadow-elevated: 0 8px 24px -6px rgb(16 27 37 / 0.12), 0 2px 6px -1px rgb(16 27 37 / 0.06);
+  --radius-card: 11px;
+}
+
+.dark {
+  --bg-app: #101B25;
+  --bg-card: #1B2A36;
+  --bg-surface: #263B48;
+  --bg-sidebar: #111F2B;
+  --bg-sidebar-active: #25465A;
+  --text-sidebar: #D8E6EF;
+  --text-primary: #EDF4F8;
+  --text-secondary: #B1C4D0;
+  --text-muted: #8EA4B3;
+  --border-color: #344A58;
+  --accent-primary: #70D6DC;
+  --accent-primary-hover: #56C3C9;
+  --accent-amber: #E8B867;
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.25), 0 1px 3px 0 rgb(0 0 0 / 0.2);
+  --shadow-elevated: 0 12px 28px -6px rgb(0 0 0 / 0.45);
+}
+
+@layer base {
+  * {
+    border-color: var(--border-color);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Refined thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 60%, transparent);
+}
+
+/* Subtle sidebar scrollbar */
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgb(216 230 239 / 0.2);
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(216 230 239 / 0.35);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+.print-only {
+  display: none;
+}
